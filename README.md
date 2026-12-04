@@ -39,10 +39,32 @@
 
 该目录是本技能的维护源；修改后，如需更新已安装的副本，按目标工具的技能安装方式同步整个技能目录。
 
+### using-git-worktrees
+
+开始需要隔离的开发任务时，确认或准备独立工作区；优先复用已有隔离工作区，再使用宿主原生 Worktree 工具，必要时使用 Git Worktree。
+
+- [技能说明](skills/using-git-worktrees/SKILL.md)
+- [上游 MIT 许可证](skills/using-git-worktrees/LICENSE)
+
+### finishing-a-development-branch
+
+开发完成并验证通过后，检查分支和工作区状态，引导选择本地合并、推送创建 PR 或保留现状，并按选择完成收尾。
+
+- [技能说明](skills/finishing-a-development-branch/SKILL.md)
+- [上游 MIT 许可证](skills/finishing-a-development-branch/LICENSE)
+
+这两个技能收录自 [obra/superpowers](https://github.com/obra/superpowers)，收录日期为 2026-12-04，对应上游提交为 `22f0b463e7a5e579904dd6211a520321035526f7`。两份 `SKILL.md` 与该提交内容一致，也与本机已安装的副本一致。各技能目录保留上游 MIT 许可证和 Jesse Vincent 的版权声明。
+
 ## 目录结构
 
 ```text
 skills/
+├── using-git-worktrees/
+│   ├── SKILL.md
+│   └── LICENSE          # 上游许可证
+├── finishing-a-development-branch/
+│   ├── SKILL.md
+│   └── LICENSE          # 上游许可证
 └── branch-thread-title/
     ├── SKILL.md
     ├── agents/          # Codex 专用元数据
@@ -54,4 +76,12 @@ skills/
 
 将 `skills/branch-thread-title` 按目标工具的技能安装方式安装或加载。启用 Codex 自动标题时，按照上面的安装说明操作；安装脚本需要 Python 3.10 或以上版本。其他工具请查看其官方技能安装文档和本仓库的支持情况。
 
-本仓库采用 [MIT 许可证](LICENSE)。
+使用营销项目开发规约时，将以下三个完整目录一起安装到同一个技能根目录，保持它们互为同级目录，以便规约中的相对引用可以访问依赖技能：
+
+- `skills/marketingv2-development-conventions`
+- `skills/using-git-worktrees`
+- `skills/finishing-a-development-branch`
+
+仓库中的 Markdown 引用不会自动安装依赖；这两个依赖技能也可以单独安装使用。
+
+本仓库采用 [MIT 许可证](LICENSE)。收录的 Superpowers 技能保留各目录内的上游 MIT 许可证及版权声明。
