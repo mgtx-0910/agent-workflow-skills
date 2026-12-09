@@ -1,6 +1,8 @@
-# AI 会话技能
+# agent-workflow-skills
 
-这个仓库收集可复用的 AI 助手技能。技能规则尽量保持通用；钩子、安装和会话改名功能由各工具分别适配。
+**AI 开发工作流技能库**
+
+可复用的 AI Agent 开发工作流技能，覆盖 Git Worktree 隔离、开发规范、代码审查、分支收尾与构建发布。通用流程与工具、项目适配分开维护；钩子、安装和会话改名功能由各工具分别适配。
 
 ## 技能
 
@@ -53,26 +55,37 @@
 - [技能说明](skills/finishing-a-development-branch/SKILL.md)
 - [上游 MIT 许可证](skills/finishing-a-development-branch/LICENSE)
 
-这两个技能收录自 [obra/superpowers](https://github.com/obra/superpowers)，收录日期为 2026-12-04，对应上游提交为 `22f0b463e7a5e579904dd6211a520321035526f7`。两份 `SKILL.md` 与该提交内容一致，也与本机已安装的副本一致。各技能目录保留上游 MIT 许可证和 Jesse Vincent 的版权声明。
+这两个技能收录自 [obra/superpowers](https://github.com/obra/superpowers)，收录日期为 2026-12-04，对应上游提交为 `22f0b463e7a5e579904dd6211a520321035526f7`。两份 `SKILL.md` 基于该上游版本中文化整理，保留原有流程和操作规则；后续维护以本仓库版本为准。各技能目录保留上游 MIT 许可证和 Jesse Vincent 的版权声明。
 
 ## 目录结构
 
 ```text
 skills/
+├── branch-thread-title/
+│   ├── SKILL.md
+│   ├── agents/          # Codex 专用元数据
+│   ├── references/      # 各宿主与安装说明
+│   └── scripts/         # Codex 专用安装器和钩子
 ├── using-git-worktrees/
 │   ├── SKILL.md
 │   └── LICENSE          # 上游许可证
 ├── finishing-a-development-branch/
 │   ├── SKILL.md
 │   └── LICENSE          # 上游许可证
-└── branch-thread-title/
-    ├── SKILL.md
-    ├── agents/          # Codex 专用元数据
-    ├── references/      # 各宿主与安装说明
-    └── scripts/         # Codex 专用安装器和钩子
+├── marketingv2-development-conventions/
+├── marketingv2-web-release/
+├── uni-h5-build/
+└── wechat-miniprogram-release/
 ```
 
 ## 使用
+
+获取仓库：
+
+```bash
+git clone https://github.com/mgtx-0910/agent-workflow-skills.git
+cd agent-workflow-skills
+```
 
 将 `skills/branch-thread-title` 按目标工具的技能安装方式安装或加载。启用 Codex 自动标题时，按照上面的安装说明操作；安装脚本需要 Python 3.10 或以上版本。其他工具请查看其官方技能安装文档和本仓库的支持情况。
 
